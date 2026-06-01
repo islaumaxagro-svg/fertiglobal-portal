@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FertiGlobal — Portal de Produtos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════════
+   FERTIGLOBAL — Portal Técnico de Produtos
+   Tipografia: Montserrat (títulos) + Inter (corpo)
+   Padrão: Corporativo agrícola premium
+════════════════════════════════════════════ */
+
+:root {
+  /* Paleta — extraída da logo oficial */
+  --c-forest:   #2d5c14;
+  --c-leaf:     #4a8c22;
+  --c-lime:     #72b832;
+  --c-mist:     #b8da7e;
+  --c-dew:      #eaf5d4;
+  --c-paper:    #f6f9f2;
+  --c-white:    #ffffff;
+  --c-ink:      #1a2410;
+  --c-dark:     #2c3d1a;
+  --c-muted:    #5a6e3a;
+  --c-subtle:   #8fa870;
+  --c-border:   #d8eab8;
+  --c-line:     #eaf0e0;
+
+  /* Categorias */
+  --esp-fg: #5b21b6; --esp-bg: #f5f0ff; --esp-bd: #c4b5fd;
+  --pre-fg: #92400e; --pre-bg: #fffbeb; --pre-bd: #fcd34d;
+  --cat-fg: #075985; --cat-bg: #f0f9ff; --cat-bd: #7dd3fc;
+  --dem-fg: #991b1b; --dem-bg: #fef2f2; --dem-bd: #fca5a5;
+
+  /* Sombras */
+  --sh-xs: 0 1px 3px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.05);
+  --sh-sm: 0 2px 8px rgba(45,92,20,.09), 0 1px 3px rgba(0,0,0,.06);
+  --sh-md: 0 6px 24px rgba(45,92,20,.12), 0 2px 8px rgba(0,0,0,.07);
+  --sh-lg: 0 16px 48px rgba(45,92,20,.16), 0 4px 12px rgba(0,0,0,.08);
+  --sh-xl: 0 28px 80px rgba(0,0,0,.20), 0 8px 24px rgba(0,0,0,.10);
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+
+  /* Transição padrão */
+  --ease: .18s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── RESET ──────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+}
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--c-ink);
+  background: var(--c-paper);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* NENHUM transform, scaleX, font-stretch ou zoom */
+}
+
+/* ── TIPOGRAFIA — sistema hierárquico ─────────────
+   Montserrat: títulos e labels de destaque
+   Inter:      corpo, descrições, UI
+   Nunca letter-spacing negativo no corpo
+   Nunca transform em texto
+──────────────────────────────────────────────────*/
+
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.3px;   /* sutil — apenas em headings grandes */
+  color: var(--c-ink);
+}
+
+/* ── NAVBAR ─────────────────────────────────────── */
+.navbar {
+  position: sticky; top: 0; z-index: 300;
+  height: 64px;
+  background: rgba(246,249,242,.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--c-border);
+  box-shadow: var(--sh-xs);
+  display: flex; align-items: center;
+  padding: 0 56px;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.nav-logo img {
+  /* Logo: sem distorção, proporção original */
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+.nav-pill {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--c-forest);
+  background: var(--c-dew);
+  border: 1px solid var(--c-border);
+  border-radius: 50px;
+  padding: 5px 14px;
+}
+
+/* ── HERO ───────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-forest);
+  padding: 72px 56px 110px;
+}
+.hero-decor {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 90% at 105% -5%,  rgba(114,184,50,.20) 0%, transparent 55%),
+    radial-gradient(ellipse 45% 70% at -5%  105%, rgba(74,140,34,.15)  0%, transparent 50%),
+    radial-gradient(ellipse 35% 55% at 55%   50%, rgba(184,218,126,.06) 0%, transparent 60%);
+}
+.hero-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero-wave {
+  position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 72px; display: block;
+}
+.hero-inner {
+  position: relative; z-index: 1;
+  max-width: 1220px; margin: 0 auto;
+  display: flex; align-items: flex-end;
+  justify-content: space-between; gap: 48px;
+}
+.hero-copy { flex: 1; }
+
+/* Badge label */
+.hero-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-bottom: 20px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.18);
+
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;   /* moderado — só em labels curtos */
+  text-transform: uppercase;
+  color: var(--c-mist);
+}
+.hero-label-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c-lime);
+  animation: blink 2.2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,100%{ opacity:1; } 50%{ opacity:.35; }
+}
+
+/* Título principal */
+.hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.5px;   /* mínimo — apenas no title grande */
+  color: var(--c-white);
+  margin-bottom: 16px;
+}
+.hero-title strong {
+  /* degradê na palavra de destaque */
+  display: block;
+  background: linear-gradient(90deg, var(--c-lime) 0%, var(--c-mist) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+}
+
+.hero-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: rgba(255,255,255,.68);
+  max-width: 480px;
+}
+
+/* Bloco de estatísticas no hero */
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  flex-shrink: 0;
+}
+.hstat {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+  text-align: center;
+  min-width: 116px;
+  backdrop-filter: blur(8px);
+  transition: background var(--ease);
+}
+.hstat:hover { background: rgba(255,255,255,.15); }
+.hstat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-white);
+  /* zero distorção — sem transform */
+}
+.hstat-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--c-mist);
+  margin-top: 5px;
+  letter-spacing: 0.3px;
+}
+
+/* ── TOOLBAR ────────────────────────────────────── */
+.toolbar {
+  max-width: 1220px; margin: 0 auto;
+  padding: 36px 56px 0;
+  display: flex; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.search-wrap {
+  position: relative; flex: 1 1 280px; min-width: 200px;
+}
+.search-wrap svg {
+  position: absolute; left: 15px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--c-subtle); pointer-events: none;
+}
+.search-input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--c-ink);
+  background: var(--c-white);
+  border: 1.5px solid var(--c-border);
+  border-radius: 50px;
+  outline: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.search-input::placeholder {
+  color: var(--c-subtle);
+  font-weight: 400;
+}
+.search-input:focus {
+  border-color: var(--c-lime);
+  box-shadow: 0 0 0 3px rgba(114,184,50,.15);
+}
+
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.fbtn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--c-dark);
+  background: var(--c-white);
+  border: 1.5px solid var(--c-border);
+  border-radius: 50px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--ease);
+  /* zero letter-spacing artificial no corpo */
+}
+.fbtn:hover {
+  border-color: var(--c-leaf);
+  color: var(--c-forest);
+  background: var(--c-dew);
+}
+.fbtn.on {
+  background: var(--c-forest);
+  border-color: var(--c-forest);
+  color: var(--c-white);
+  box-shadow: var(--sh-sm);
+}
+.fbtn.on.f-esp  { background: var(--esp-fg); border-color: var(--esp-fg); }
+.fbtn.on.f-pre  { background: var(--pre-fg); border-color: var(--pre-fg); }
+.fbtn.on.f-cat  { background: var(--cat-fg); border-color: var(--cat-fg); }
+.fbtn.on.f-dem  { background: var(--dem-fg); border-color: var(--dem-fg); }
+
+.dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+.view-switch {
+  display: flex; gap: 2px;
+  padding: 4px;
+  background: var(--c-white);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-sm);
+}
+.vbtn {
+  width: 34px; height: 34px; border-radius: 5px; border: none;
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--c-subtle);
+  cursor: pointer; transition: all var(--ease);
+}
+.vbtn.on { background: var(--c-forest); color: var(--c-white); }
+
+/* ── RESULTS BAR ────────────────────────────────── */
+.rbar {
+  max-width: 1220px; margin: 14px auto 0; padding: 0 56px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--c-muted);
+}
+.rbar strong {
+  font-weight: 600;
+  color: var(--c-forest);
+}
+
+/* ── PRODUCT GRID ───────────────────────────────── */
+.pgrid-wrap {
+  max-width: 1220px; margin: 18px auto 80px; padding: 0 56px;
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(332px, 1fr));
+  gap: 20px;
+}
+.pgrid.list { grid-template-columns: 1fr; }
+
+/* ── CARD ───────────────────────────────────────── */
+.card {
+  position: relative;
+  background: var(--c-white);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex; flex-direction: column;
+  box-shadow: var(--sh-xs);
+  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+  animation: cardIn .35s ease both;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sh-lg);
+  border-color: var(--c-border);
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Tarja lateral colorida por categoria */
+.card-accent {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+}
+.card[data-g="1"] .card-accent { background: var(--esp-fg); }
+.card[data-g="2"] .card-accent { background: var(--pre-fg); }
+.card[data-g="3"] .card-accent { background: var(--cat-fg); }
+.card[data-g="4"] .card-accent { background: var(--dem-fg); }
+
+.card-body {
+  padding: 20px 20px 16px 26px;
+  flex: 1;
+  display: flex; flex-direction: column; gap: 11px;
+}
+
+/* Nome do produto */
+.card-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--c-ink);
+  letter-spacing: -0.2px;
+}
+
+.card-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; gap: 10px;
+}
+
+/* Badge de categoria */
+.gbadge {
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 50px;
+  border: 1.5px solid;
+  white-space: nowrap;
+}
+.card[data-g="1"] .gbadge { background: var(--esp-bg); color: var(--esp-fg); border-color: var(--esp-bd); }
+.card[data-g="2"] .gbadge { background: var(--pre-bg); color: var(--pre-fg); border-color: var(--pre-bd); }
+.card[data-g="3"] .gbadge { background: var(--cat-bg); color: var(--cat-fg); border-color: var(--cat-bd); }
+.card[data-g="4"] .gbadge { background: var(--dem-bg); color: var(--dem-fg); border-color: var(--dem-bd); }
+
+/* Descrição técnica */
+.card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--c-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tags de aplicação / natureza / categoria */
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.ctag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.ctag-app { background: #eef8e4; color: #2a5810; border: 1px solid #b4d990; }
+.ctag-nat { background: #edf3ff; color: #1a3d82; border: 1px solid #9ab8f0; }
+.ctag-cat { background: #fdf8e6; color: #7a5400; border: 1px solid #e8d070; }
+
+/* Tags de nutrientes */
+.card-nutri { display: flex; flex-wrap: wrap; gap: 5px; }
+.ntag {
+  display: inline-flex; align-items: baseline; gap: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--c-forest);
+  color: var(--c-mist);
+}
+.ntag em {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10.5px;
+  color: rgba(255,255,255,.85);
+}
+
+/* Rodapé do card */
+.card-foot {
+  border-top: 1px solid var(--c-line);
+  padding: 9px 20px 12px 26px;
+  display: flex; align-items: center; gap: 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-muted);
+}
+.cfi { display: flex; align-items: center; gap: 4px; }
+.ncount {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--c-leaf);
+  font-size: 12px;
+}
+
+/* ── LIST VIEW ──────────────────────────────────── */
+.pgrid.list .card { flex-direction: row; }
+.pgrid.list .card-accent {
+  border-radius: var(--r-lg) 0 0 var(--r-lg);
+}
+.pgrid.list .card-body {
+  flex-direction: row; align-items: center;
+  padding: 16px 18px 16px 26px; gap: 20px;
+}
+.pgrid.list .card-main  { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.pgrid.list .card-side  { min-width: 190px; display: flex; flex-direction: column; gap: 6px; }
+.pgrid.list .card-foot  {
+  border-top: none; border-left: 1px solid var(--c-line);
+  padding: 14px 18px;
+  flex-direction: column; align-items: flex-start;
+  min-width: 120px; flex-shrink: 0; gap: 7px;
+}
+.pgrid.list .ncount { margin-left: 0; }
+.pgrid.list .card-desc { -webkit-line-clamp: 1; }
+
+/* ── MODAL OVERLAY ──────────────────────────────── */
+.overlay {
+  display: none; position: fixed; inset: 0; z-index: 600;
+  background: rgba(10,20,5,.58);
+  backdrop-filter: blur(10px);
+  align-items: center; justify-content: center;
+  padding: 24px;
+}
+.overlay.open { display: flex; }
+
+.modal {
+  background: var(--c-white);
+  border-radius: var(--r-xl);
+  max-width: 700px; width: 100%;
+  max-height: 92vh; overflow-y: auto;
+  box-shadow: var(--sh-xl);
+  animation: modalIn .28s cubic-bezier(.175,.885,.32,1.08);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(.92) translateY(18px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+.mhead {
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  position: relative; overflow: hidden;
+}
+.mhead-sheen {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,.08) 0%, transparent 55%);
+  pointer-events: none;
+}
+.mhead-inner {
+  position: relative; z-index: 1;
+  padding: 32px 36px 28px;
+}
+.mclose {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,.18); color: var(--c-white);
+  font-family: 'Inter', sans-serif;
+  font-size: 17px; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background var(--ease);
+}
+.mclose:hover { background: rgba(255,255,255,.32); }
+
+.mbadge {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.24);
+  color: rgba(255,255,255,.9);
+  border-radius: 50px; padding: 4px 14px;
+  margin-bottom: 12px;
+}
+
+.mtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -0.5px;
+  color: var(--c-white);
+  margin-bottom: 12px;
+}
+
+.mdesc {
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255,255,255,.78);
+  max-width: 520px;
+}
+
+/* Modal body */
+.mbody { padding: 26px 36px 36px; }
+.msec { margin-bottom: 24px; }
+.msec-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.msec-label::after { content: ''; flex: 1; height: 1px; background: var(--c-line); }
+
+/* Info pills */
+.info-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ipill {
+  background: var(--c-paper);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--r-sm);
+  padding: 10px 16px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ipill-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px; font-weight: 500;
+  color: var(--c-muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.ipill-val {
+  font-family: 'Inter', sans-serif;
+  font-size: 14.5px; font-weight: 600;
+  color: var(--c-ink);
+}
+
+/* Specs */
+.spec-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+.scard {
+  background: var(--c-dew);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+}
+.scard-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px; font-weight: 600;
+  color: var(--c-muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+.scard-val {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px; font-weight: 700;
+  line-height: 1.1;
+  color: var(--c-ink);
+  letter-spacing: -0.3px;
+}
+.scard-unit {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px; color: var(--c-muted);
+}
+
+/* Nutrients */
+.nutri-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ncard {
+  background: var(--c-paper);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-sm);
+  padding: 12px 16px; text-align: center;
+  min-width: 80px;
+  transition: border-color var(--ease), transform var(--ease);
+}
+.ncard:hover {
+  border-color: var(--c-lime);
+  transform: translateY(-2px);
+}
+.ncard-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px; font-weight: 700;
+  color: var(--c-forest);
+  text-transform: uppercase;
+}
+.ncard-val {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+.ncard-unit {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px; color: var(--c-muted);
+}
+
+/* ── EMPTY STATE ────────────────────────────────── */
+.empty {
+  display: none; text-align: center;
+  padding: 80px 20px; color: var(--c-muted);
+}
+.empty svg { opacity: .22; margin-bottom: 14px; }
+.empty p {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px; font-weight: 400;
+}
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  background: var(--c-forest);
+  text-align: center; padding: 26px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+footer p {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px; font-weight: 400;
+  color: rgba(255,255,255,.5);
+}
+footer strong { color: var(--c-lime); font-weight: 600; }
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar, .hero { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 48px; padding-bottom: 88px; }
+  .hero-inner { flex-direction: column; align-items: flex-start; }
+  .hero-stats { grid-template-columns: repeat(4,1fr); width: 100%; }
+  .hstat-num { font-size: 22px; }
+  .toolbar, .rbar, .pgrid-wrap { padding-left: 20px; padding-right: 20px; }
+  .pgrid { grid-template-columns: 1fr; }
+  .spec-row { grid-template-columns: repeat(2,1fr); }
+  .mbody, .mhead-inner { padding: 20px; }
+  .mtitle { font-size: 28px; }
+  .pgrid.list .card-body { flex-direction: column; }
+  .pgrid.list .card-foot { border-left: none; border-top: 1px solid var(--c-line); flex-direction: row; min-width: unset; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a class="nav-logo" href="#">
+    <img
+      src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAB1Aa8DASIAAhEBAxEB/8QAHQABAAMAAwEBAQAAAAAAAAAAAAYHCAMEBQkCAf/EAFQQAAEDAwEEBQQLCwkGBwAAAAEAAgMEBREGBxIhMQgTQVFhInFygRQVIzI0N3WRobGzFzU2QmJ0gqK0wdIWJTNSVXOSk7JDRVaVw9FTVGNko/Dx/8QAGwEBAAIDAQEAAAAAAAAAAAAAAAIDAQQFBgf/xAA2EQACAQMDAQUGBAUFAAAAAAAAAQIDBBESITEFE0FRYdEGcYGhwfAiMpHhFBVCUrEWIzM08f/aAAwDAQACEQMRAD8A2WiIgCIqk2i7UzFLJa9LyMc5uWy1+N4A9ojHI+kcjuzzWpe31Gzp66r+He/cRlJRWWWHqTU9i09EH3a4xQPIy2IZdI/zMGT6+SjulNplr1DqUWeCinpmyRuME07mgyOHEt3RnHDJHHsVAVE01TUSVFRNJNNId58kji5zj3kniV+qKqnoq2CtpX7k8EjZYndzmnI+peSn7TV5VU4xSgnxy2vea7rPJrdF5+nLrBe7FR3am4R1MQfu5zun8Zp8Qcj1L0F7aE1OKlHhm1yERFIBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAERR/aDqBumtLVVxBb7II6qlafxpXe94doHFxHc0qutVjRg6k+FuYbwskB22a2e18ul7TMW8MV8zDx4/7IHze++bvCqBfqWSSWV8ssjpJJHF73uOS5xOSSe8lflfMb69qXlZ1Z/BeC8DSlJyeQiL+tBc5rGglzjhoHEk9wWmRLm6PN4MtvuFilfk07xUQAn8R3BwHgHAH9NWsqT2N6Y1Tb9TwXia2vo6B0T45jUHce9rhkAM9974NPEDkrbvF+stnH86XSjpCRkNllAcfM3mfUvonRKs42Me2WnTtvtt3c/p8DcpP8O56KKAXLa3pOlJFMa6vP/owbo+d5avAq9tXEij06SOx01Xg/MGn61dV61Y0+ai+GX/jJl1IrvLeRVjs+2j3TU2qorXPb6OngdE95cwuLhujhxJx9Cs5bVpeUruHaUnlcGYyUllBERbRIIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCo3b/eDV6jprNG/MVDFvyAH/av48fM3dx6RV5LKuqrgbtqa5XLf321FS9zD+RnDP1QF5v2muHTtlTX9T+S/fBTWeI4PMQkAZJwFz0FJVV9bDRUUD6ipmduxxsGS4//AHjnkBxKtq12LTeze3RXnUskdde3jNPTs8rdd3RtPaO155dmM8fI2djO5zLOmK5k+F6vyNeMWyOaO2Y3a7xiuvDzaLfjeJkHuz294aeDR4u+YqQP1VoPRDXU+l7c26V4G66q3sjxzKck+Zg3fMoPrTW171TK5lVL7Hoc5ZRxO8gd28ebz4nh3AKMrcd/Rtfw2cd/7pbv4LhEtSj+UlmodoeqryXNfcXUUB/2NHmIet2d4/PjwUTPFxceLnHJJ5koi5lavVry1VJNvzINt8hERVGCwdgUXWa7kf2RUEjvnewfvV+KnOjnRk1V5uDm8GsihYe8kuc4fQ351ca+heztPTYxfi2/nj6G3RX4QiIu4WhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB0NR1RodPXKtBINPSSy8PyWE/uWVKWCWeWGmp4nyzSObHHGwZc5x4AAd+Vp3aESNCX3H9nzD9QqstktoorJZKrXt8buxQMcKNpHHHvS4flOPkN9feF5XrlvK7u6dLOEk234LvfyKKsdUkj0aSC2bKtMitq2RVmpK5m61meDe3dB7GN4ZP4xx4Yqe83OuvFxluNyqHVFTKfKcewdgA7AOwLn1Pe63UN7nute73SU4YwHLYmD3rB4D6SSe1eYvN314q2KVJYpx4X1fmymUs7LgIuajpqmsqBT0dNPUzHiI4Yy9x9Q4qXWnZhrCvAc+hhoWHk6qmDfobvEesBa1G2rV3ilFv3Iiot8ELRWzR7FqpwBrNQwxntbDSl30lw+pdw7JtMU/Cs1JVNd2+6RM+sFdCPQb5rLhj3tepPspFNIrlGy7Rknkxanqi785gP0bq4avYvG8B1BqNwaeQlpg7PrDh9Sy+g3uMxin7mvUdlIkuw+2mg0HDO9pbJXTPqTnng4a31FrQfWpyuGhpoaKigo6dgZDBG2KNo7GtGAPmC5l760oK3oQpLuSRtxWFgIiLYMhERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREB0NRW/wBtrDXWvrOrFXA6Ev8A6ocME/Sqe243iGKWh0fbQIqO3xsdKxvIO3cRs9TeP6Q7lddXPFS0k1VO7dihY6R57mgZJWZ7Vb7trnVk3sdnu9XK6eeR2SyBhPMnuHIDt4Beb9oajUI0aazOpt8F3fqyms+5d55FsoK2510dDbqWWqqZPexxjJPiewDxPAK1LBsttlrovbTWtyiZGwZdAybq4m+DpOBJ8Bjj2lercrlpvZZZhbrbA2tvEzQ52SN9/c+R34re5o9XaVUOpL/dtRVvsu7Vj53A+QwcI4x3NbyHn5ntJXCdG16dtWXaVPD+le/xfl/6VYjDndloV207TNhgNDpKyMlYPx2sEERPfy3nHzgZ71DbvtN1hcCQy4R0MZ/EpYg39Z2XfMVDUWpX6vd1ljXpXhHZfLf5kXUkzt11zudfn2dcq2rzzE9Q94+krphjByY0epC9gOC9vzr99XJjPVvx37pwua25vL3IH43W/wBUfMuejqamif1lFUz0r/60EhjPzghcIIPIg47kSOzygTCybSdXWwtBuIrohw6usZv/AKww75yrG0vtbstwcyC8wPtU54dYXb8JPpYy31jA71RKLqWvWby2e08rwe/7/MsjUkjXUE0U8LJoJWSxPG8x7HBzXDvBHNda9ucyy1z2OLXNp5CCDgg7p4hVj0eKO5CmuFfJUzttpPVQ05d7m6TOXvA7COAyOeTnkrNv33jr/wA2k/0le+sbp3VvGs46cm1GWpZMIx6s1WY2k6pv2cD/AHlN/En8r9T/APFl8/5nN/EvFHwYeh+5b20dbre7SNmc6hpSTQQEkxN4+5t8FwrK3nc5WrGDXhHUYj/lfqf/AIsvn/M5v4lpnol3Kvumz66T3G41dfKy8yMbJUTulc1vUQHdBcSQMknHiVbHtbbv/IUv+S3/ALLliip6WJwijigj4udutDR5z8y69rYSoVNbnn795bGm4vOTlRU3rbpCaWs1VJR2Kjm1BNGcOljlEVNnuEhBLvO1pB7CVGbf0mialouGjdyAnynU9w3ntHg10YB+cK6V/bxeHIk6kV3mikUe0HrKwa1tHtlYavrWsIbNC8bssDv6r29nnGQewleZtc1/T7PbNR3Kotk1wbVVPscMjlDC07jnZyR+Sth1YKGtvYllYyTRFUOz7bpbNWamjsxsk1tY6GWZ9TPVMLI2xsLiTwGBgc+xeNrHpI2e31csGnLFNeI4sg1M0/seN+O1g3XOI8SG/wDel3tBR16tiOuOMl1X+eWlsVwqYH7ksNLJIx2AcODSQcHxWPDtv2o9Tvfyn47ufgFN3f3au3a/tipNL3Kt0rNYqipmmoQevZO1rW9YwjkRngsnbvuW5n8XGVy+p3T1KNKTWM5xlFdSW+zPoXa5ZJrZSzSu3pJIWOccYyS0Eqq+lbd7nZdn1uqrVda22TPu8cbpaWpfC5zTDMd0uaQSMgHHgO5Rak6SltpLfDC7Sda8wxNaSKtnHdGO7wVp7W9bUehtMUt5rLU+5Rz1bKcRNe1paXMe7e4g/wBQj1roTr0q9GSjPjl+BNyUlyZ12Cau1Nctr+n6Gv1Xeq2mlknEkE9ylljfinlIy1ziDggHiOYC149zWMc97g1rRlzicADvVNbO9tlo1XrS3aeptKS0M1YZA2d0rCGbkT3ngBniGEetd/pSajmsezR9BSvLJ7xOKMuB4iLBdJ6iG7h8Hqq1nCjbympakv22MQajFvOStdru3a63GvntOiqo0FsjJY6vYPdqnsJYT7xncR5R4HI5Km5nXa/1b3zOuF4qWjee55fUSAd5JyV6ezrTUur9a2zT0cjom1Uvu0rRxjiaC57h2Z3QcZ7SFuHTljtOnbTDarJQQ0VHCMNjjHM97jzc49pOSe1aFGjVv25zlhffCIKLqbswpYNR6i03VB1lvNxtkkTuMcUzmtBHY6M+SfM4Fam2CbVhrmmltF4ZFBfqSPrCYxhlVFkDfaPxXAkBzeXEEcCQ10jdA0mptH1N7oaJpvtsjM0ckTPdJ4m8XxHAy7hktHPeGBjeOaa2O7P9o9LrOzaipNPVNFT0tS18sla4U+Yj5Mjd13lnLC4DycKynCvZ11BZlF/4+hlKUJYNSa2kkh0be5YpHxyMt1Q5j2OIc0iN2CCORWGpNWar6hx/lVf87p4+2U3d6S3Hrv8AAi/fJtR9k5YDk+Du9A/Us9Yk1KOH4isfRCjJdSQkkkmNpJPmXKuGi+BQf3bfqVe7R9suk9GVkltc6e63SPhJS0mCIj3SPJAafAZcOGRxXZqVYUo6pvCLm0luWQizgek3VdbkaJh6vuN0Ofn6r9yn+zvbdpPVldFbKhs1muUzgyKKqIMcrjyayQcCewBwaSTgZVFO+t6j0xl9CKnFloLAdPqzVZgjJ1TfiS0f7ym7vSW/F86qb4PH6A+paHWJNaMPx+hXW7jeezCaao2a6XqKiaSaaWz0j5JJHlznuMLCXEniSTxyVIlSo2uaf0Hsz0nb3xSXS7mxUTvYcDw0RgwMwZHnO5nsABPI4wcrwrX0mY3VjW3TR74aUnyn0tcJJGjwa5jQ7/EFuK9oU0oylvgs1xWxodF5ml79atTWSnvNlq21VFUDLHgEEEcC0g8QQeBBXm6611pjRVI2a/3JkEkgJhp2Dfml9Fg448TgDtK23Uio6m9iWVjJJUWe7t0maZsxbaNITzRdj6utbE7/AAta8frL+2XpL0slU1l60nNTU55y0lWJnN/Qc1vD9L1LV/mNtnGr/JHtI+JoNZG6RGoL/Q7X7zS0N+u1JTsbT7sUFbLGxuYIycNa4AceK1Xp+722/wBmprxaKtlXQ1TN+KVmcEZwQQeIIIIIPEEEHishdJX46L56NP8As8ao6pL/AGE4vv8AoyNX8pdPRMuNxueg7rNcrhWV0rLu9jX1M7pXNb1MJwC4kgZJOPEq4lSfQ7+L27/LL/sIVdi2rJt28ckoflQREW0TPD2gCZ+ibxDTsdJNNSPhjY3m5zxugDxJOFEJX0eyrQTWMbFPeqztPKSXHEnt6tgPh2ci7KssgHmAVnHXlzrdaa7litsUlW1jjTUUUYzljTxd3YJy7J7MZ5Lgdaqq1xWhvUa0x8vFrzKqj0795Fq2qqa2smrKyZ89RM8vkkeclxPavT03pe/aifi02+SaLOHTu8iJvf5R4HzDJ8FZGn9ndi03bxetcVlO8sweoLvcWHsB7ZHeA4cxg810tT7W5ur9g6UomUdOwbjaiZg3gBy3I/etHdnPmC80um06C7S+npzvpW8n6fEp0JbyZ2bZsjoKGm9maovzY42jL2wERxt88j+Y9TV2HXDY/YMsgo6e5St7oXVOfM5/k/MVUt0uVwutT7JudbUVkvY6Z5du+YcgPAYXUWP5nQo7W1CK85fif7GNaXCLlO16w0jSy2abqWtHIHq4h+rlcH3azvfgz5Pf7P4/ZqoUWH1+/wC6ePgvQdrI9fVmoLhqW8SXK4PAJ8mKJp8mJnY0fvPafmXkIi5NSpKpJzm8tlbeQvV0rYq7Ud7htdC3yn+VJIRlsTBzefN3dpIHav3pXTd21LcPYlrpy4NI62Z3COEd7j+7mVobRGlbdpS1exKLMs0mHVFQ8YdK4fUBxwOzxJJPX6T0id7NSksQXL8fJfexZTpuXuPTslspLNaaa2UMe5T07NxgPM9pJ7yTkk95K/l++8df+bSf6Su6ulfvvHX/AJtJ/pK+hqKjHTFYSNw+fEYBhaDyLQrPoNue0GhoKeip6u3CGnibFGHUYJ3WgAZOe4Kr2kinBHMM/ctlaX2UbO6vTNrqqjStFJNNRwySPLn5c4sBJ993ry9jSrVM9lLHBqwTfBAdiO1rWeq9otFZLxUUT6OaKZzxHTBjstYSOOe8L1eltq6qttjodKUMronXQPkrHNOCYGkAM8z3E57wwjkSrK09s70Vp66x3WzaepaKtiDgyaMuyA4YPM9xWfel8yQbTLfI4Hq3WaINPZkTTZ+sfQuncKtQtJKcstvnyLJZjDcjGw7Z+NoGqZaarmlgtdDEJqx8WN928cMjaTyLsOOccmntwrf2lbBdLxaRra7SsNXR3KjgdOxjqh8rKjdGSwh5OCQCAQRxxngqO2daS1fquSvZpNzg+lEZqQ2s6g4dvbnaN73rvN61Ljsf2wkEEykHgQbwOP6y0rdLscdk5Z7/AE2IR44I/sG1NPpraZaZY5XCkuEzKGqZnyXskIa0n0Xlrs9wI7Srm6Y34E2T5V/6MirS2bDtpNLcqSp9qqVvUzskyK2PI3XA9/grL6Y34E2T5V/6MitpRqQtKkZrBlJqDTM4abtt3vN4hs9jhmnra3MLYonY32ni4OPINwMnPDAOVeto6M5kt3896qMdU9vlR0dMHMjOOW845d58NUF6MPxx2z+4qPsytiqXTrOlVpuc1nczTgmssqzarsj03qWpuGqK+tusdbFQ4ayGWNsfubCW8Cwnz8Vj4uPVb/DO7lfQLVP4MXX8ym/0FfPw/Bv0P3Kvq9OMJRcVznPyMVUkzU9D0ddEVdtglkueoQ6aFrnbtRFjJbk49y8VzdL4BuzK2tHIXiIf/DMrdsv3movzeP8A0hVH0wPi0t3yzF9jMujcUKdK3noWMoslFKLwUp0c/js036dT+yzKxumfI/r9JxZIYW1jiOwn3AD5sn51XPRz+OzTfp1P7LMrb6Y1rfPpmxXljC4UdZJA8ge9bKwHJ8MxNHnIXNoJuwqY8fQrj+RkD6JEbH7VahzhxjtE7m+frYR9RK1msW9Hu/Q6e2r2qeqkbHTVgfRSvPJvWDyP1wweAJK2kt/pMk6LXgydLgqyr297P6WrmpZZrmJIZHRvxRuI3mkg/SFxHpB7OgCTPdMD/wBk5QDWewF1vpbzqSt1pTxUsInrJG+1xJDfKfu563iezx7lQUmepdkYO6VqV767oPE0l9+8i5zXJvfWUrKjQF5njzuSWqd7c88GJxCwPJ8Hd6B+pbw1B8V9w+RZfsCsHyfB3egfqWOscw9z+grdxtva/qifSGyusu1G8MrnQx09I7h5MkmGhwzzLRl2PyVjnTtqrdRajorPSOL6y4VLYg+Qk+U4+U9x5nHFxPPgVpTpYxyv2T2l0YJbHdIHSEdjeomAz6y1Uv0eHxx7adNulIDetnbx7zTygfSQnUG6lzGm+NvmzFTeSRelP0d9CsswpJprrLWlmHVwqN1293hmNwDPYQfOeazNrjTtVpTVdx07XPbLLRy7nWNGBIwgOY/HZlrmnHHBOOxb5WP+lJJC/bBWNiIL46SnZLjsduk8f0S1WdTtaVOkpQWNyVSKSyi++jvqyp1bs3p5rhK6avt8rqKplceMhaAWPPeSxzcntIKxfTfB4/QH1LT3Q3ZINLX+U56t1wY1vnEYJ+ghZhpvg8foD6lq3s3OhSb5w/oQm8pF9bMtgf8AKPTlHf8AUl8qKaOvp45qanow0vETmgsLnuBHvceSBwGOPYIRtq2bVGzy70rI6x1dba5rjTTOZuva5uN5jwOGfKBBGM8eAwVq3ZR8V2k/kSj+wYqu6ZEkI0nYYSR1zri57R27oicHfS5q27iyowtdaW+FuTlBKOSLdEHUFRTaquemXyE0lbTGrjaTwbNGWtOB3uY7j/dhSnbnsauuqtZUt+05JFv1xEVxFTMQ2HdbhsozkkYG6WtHPBxxcRWfRdY922GgLAcMpahz/NuY+shSvbltpvJv1bprSNUaCko5HQVNbGPdppG8HtYT7xoORkcSRkEDnVRqUv4PFbjO3iYTWjcktu2BaDslA2fVN9qqmTHlySVDKWDP5I5j1uKpHa9YNMae1U2m0jfoLxbJqcSh0dSycwP3nB0ZczgeQIzx48eWT72htj+s9oFOzUNdWR0tJUcWVlwkfNPO3lvNbzLefFzm55jIOV4+2DQH3PL1Q2s3b2zdU0vXukFP1Ib5ZbgDed3c8qm4jqo6o0tK8e8jLjgt7obXSeay6hsr3OMNJUQ1MeT73rWva4DuHuQPnJ71WHSV+Oi+ejT/ALPGp90L/hWrvQofrqFAekr8dF89Gn/Z41ZWbdhDPj6mX/xot/od/F7d/ll/2EKuxUn0O/i9u/yy/wCwhV2LrWP/AF4lsPyoIiLbJnSv0VbPZayC3OayrlhdHC9xwGOcMBx82c+pQCpqdM7KLKKSjjFdep4wTnAkk/KefxIweQ7fE5KsxRqv0HpOvrZq2ttLZ6iZ29JI+eQlx/xf/i597b1KmJ0Ma1sm+7xxs9yEk3ujPWpL9dNRXE111qTNJxDGDgyIdzG9g+k9pK8xaR+5xor+wov86T+JPucaK/sKL/Ok/iXmJ+zV5Uk5Smm35v0KXRk+8zci0j9zjRX9hRf50n8Sfc40V/YUX+dJ/Eof6Xuv7o/P0MdhIzcjiGjJIHnWlItnmjIjltgpz6bnu+slevbrBYrc4PoLNb6V4/HipmNd84GVOHstXb/FNL9X6GVQfiZtsultRXkt9rrPVysdylczcj/xuwD6irI0tsda17J9SVwkA4+xaUkNPg55wfUAPOrcRde19nLWi9VT8b8+P09clkaMVyda2W+itlEyjt9LDS07PexxNDR5/E+K7KIu/GKisLgtC6V++8df+bSf6Su6vxUQx1FPJBKMxyMLHDOMgjBRg+do+DfofuW/9GfgfZfk+D7NqhH3B9mO7u+0VRjGPvhUfxqx6GlhoqKCjpmlkEEbYo2kk4a0YAyeJ4Bc3p9lUtnJza3xwVU4OPJzKnulBoat1Ppqlvdop31FwtG+XwRjL5oHY3t0drmloIHaN7GTgG4UW9WpRrQcJcMsksrBhfZfrm56D1F7cW2OOqilj6qppZHlrJmZB5jO64EcHYOOPAgkK6KzpMUAo80Wkqt9UR72ara2MH0gCT8w9SsfV+ybQeqKuStuFkZDWyEl9RSSOhe8nmXBp3XHxcCVHKXo87PoZg+U3iqbn+jlrAG+byGtP0rl07W8oLRTksffkVKM47JkE2SbYdXX3avDTXdr6yhujRB7Do4CWUeOLZWgZOAT5bieRyThoCk3TG/AmyfKv/RkVr6U0ppzStI6m09Z6W3scAHujbl8mOW885c71kri1xo7T+tKCCh1FRvqoKebro2snfEQ/dLc5YQTwceC2f4Wq7eVOUstktL04Ms9GH447Z/cVH2ZWxVCNJ7KdEaWvkV6slrmp62Frmse6slkADhg8HOI5FTdWWNvK3p6Zc5Mwi4rDOreaZ1ZaKykZwdPTvjHnc0j96+fD4pIi6CeN0cjCWSMcMOa4cCCOwg5C+iKg+r9k+hNU18lxudlDK6TjJUU0z4XPPe4NO64+JBKq6hZyuUnF7oxUg5cFSaN6Q9fDR2mx1ul4aqoHU0rqtteY9/iGb5Z1Z49pG9xPcpZ0wPi0t3yzF9jMvXtuwfZ5Q1kNU2juEskMjZGdZWvwHNORyx2hTPW2krFrK1RWzUNI+qpYpxUMY2Z8ZDw1zQcsIPJzuHisRoXMqMqdWSbfH3gKMsNMyV0c/js036dT+yzLXGudOUerdJ3DT1cS2Ksi3RIBkxvBBY8Dva4A+pR/TGyTQmmr9S3yz2maCvpS4wyOrJnhu8xzD5LnEHyXEcQp0rLK1lRpOnUw8v6CEMLDMBau05dtLX2osd8pTBVRetkrOx7D+Mw9h84OCCBZOi9v2rrDbI7dcaWlvkULQ2KWoe5k4A5BzxkO85Ge8lad1Vpiwapt4odQWqmuEAyWdY3DoyeZY4Ycw+LSCq0rujpoOon6yCsv1Ez/wAOGqjc353xuP0rRfT7ihNyoS2+/gQ7OUX+EpXaFtS1ftHMFiFPHT0k0zRHb6FrnOqJMjcDyeLznkBgZwcEgEQK/UE9qulxtVUWmoop5aaXdORvxuLXY8Mgra+g9mWjtFzeyrPbN6u3d01lS8yzAdoBPBue3dAz2rzbtsV2dXS51lyrbNPJU1s8lRO4V87Q573FzjgPwMkngFir0yvUWqUsyDpye57+oPivuHyLL9gVg+T4O70D9S+hdTb6WptEtqlYTSSwGnewOIJYW7pGefLtVeHYNsxLS02KowRj741H8a2b+yqXDjoa2JVIOXBJNfaXj1js7rNPPkbE+pp2GCV3KOVuHMce3G8BnHZkLFU8N70nqcR1EM1tvFsqGvDXjyo5GkFpHY4cAQeIcO8Fb9ja1jGsaMNaAB5l4GstFaX1fAyLUNnp610YxHKcsljHPDZGkOA8M4KsvbLt8Si8SRmcNRS8HSXAs3u+lHOugZjyKoCBzv63EFwHbu8e7PaqLuVZedX6qmrJY5K673Soz1cLCS954BrW9wAAA7AOfDK0+7o8bPzP1gfeWsz/AEQqxu/OW730qb6L0FpLR4c6wWaCmneN19Q4mSZw7RvuJdjwBx4LVlZXVdpVpLC+/Ai4Slyzp7GdHnRGgaOzz7hrnk1Fa5hyDM/GQD2hoDWg9oaCsOU3weP0B9S+iqrJuwbZi1oaLFUAAYH841H8auvbGVWMI08JR8fgZnTbxgpnQO3PUuj7NT2K52eC601LBG2lEsjqeaOIsBjGd1wc3cLS07ucEcTwUO2o69u+0C9xXC5RxU0NMwx0tLESWxNJBccni5xwMnhyHAYWs7/sx0TfLNb7XcbKySK3UzKWklbK9s0cTG7rW9YDvOAA5OJHavBtewfZzQ1bah9sqq3cO82Oqqnujz4tGA4eByFRUsbuUVT1px+/Iw4Taxkg3RD0lUxSXDWlZC6OGaH2HQFw/pBvAyvHhljWg94eFResrdWWjV13tle17amnrJWybw4u8okO8zgQ4HtBC3zTwxU8EdPTxMihiaGRxsaGtY0DAAA4AAdii2utnWkdaPZNfbU2SqjbuMqoXuilDe4uaRvAZOA7IGSra3Tc0Ywg9188mXT2wigtH9IG66e0jQWF+m6StfQU7KaGpNW6MFjBut3mbhyQAASHDOOxQLaXqLVGrLnR6h1NCIW1dOfYDWRdXH1AcfeAkkjez5RJz2HGMadsOw/Z1aatlV7TyXCRhy0V07pWetnvXesFe9rbZ3pLWU1JNqC2OqH0cbo4THUSRbrSQSPIcM8hjPLj3quVjdVKWmc+OF3fHYw4Saw2U50MHAVmrW54mOiI9Rn/AO6gXSV+Oi+ejT/s8a0/ofZ3pTRdZU1enaGallqYxHNvVUsgc0HI4PcRkcePiV0tVbJ9DanvtRe7zapp66oDRJI2smYDutDR5LXADgB2KydjVlaxo5WU/Xy8zLg9OCGdDv4vbv8ALL/sIVdi8HRGkLBoy2zW7T1I+lpp5zUSNfM+Ql5a1ucvJPJreHgveW/bU3SpRhLlE4rCwERFeSCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgCIiAIiIAiIgP/Z"
+      alt="FertiGlobal"
+    />
+  </a>
+  <span class="nav-pill">Portal Técnico de Produtos</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-decor"></div>
+  <div class="hero-dots"></div>
+  <svg class="hero-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,72 L0,36 Q360,0 720,24 Q1080,48 1440,16 L1440,72 Z" fill="#f6f9f2"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-label">
+        <span class="hero-label-dot"></span>
+        Biblioteca Técnica Digital
+      </div>
+      <h1 class="hero-title">
+        Portal de
+        <strong>Produtos</strong>
+      </h1>
+      <p class="hero-sub">
+        Consulte o portfólio completo de fertilizantes e especialidades FertiGlobal — informações técnicas precisas para representantes, agrônomos e consultores.
+      </p>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num" id="hs-total">0</div><div class="hstat-lbl">Produtos</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-esp">0</div><div class="hstat-lbl">Especialidade</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-pre">0</div><div class="hstat-lbl">Premium</div></div>
+      <div class="hstat"><div class="hstat-num" id="hs-cat">0</div><div class="hstat-lbl">Catálogo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="search-wrap">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input class="search-input" id="si" type="search" placeholder="Buscar produto, nutriente, aplicação…" autocomplete="off" aria-label="Buscar produtos">
+  </div>
+  <div class="filter-bar" id="filters" role="group" aria-label="Filtrar por categoria">
+    <button class="fbtn on"    data-f="all"><span class="dot" style="background:var(--c-lime)"></span>Todos</button>
+    <button class="fbtn f-esp" data-f="1">  <span class="dot" style="background:var(--esp-fg)"></span>Especialidade</button>
+    <button class="fbtn f-pre" data-f="2">  <span class="dot" style="background:var(--pre-fg)"></span>Premium</button>
+    <button class="fbtn f-cat" data-f="3">  <span class="dot" style="background:var(--cat-fg)"></span>Catálogo</button>
+    <button class="fbtn f-dem" data-f="4">  <span class="dot" style="background:var(--dem-fg)"></span>Sob Demanda</button>
+  </div>
+  <div class="view-switch" role="group" aria-label="Modo de visualização">
+    <button class="vbtn on" id="vg" title="Visualização em grade" aria-pressed="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    </button>
+    <button class="vbtn" id="vl" title="Visualização em lista" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="rbar" id="rc" aria-live="polite"></div>
+
+<!-- GRID -->
+<div class="pgrid-wrap">
+  <div class="pgrid" id="pg" role="list"></div>
+  <div class="empty" id="em" aria-live="polite">
+    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <p>Nenhum produto encontrado para esta busca.</p>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="modal" id="mo">
+    <div class="mhead" id="mh">
+      <div class="mhead-sheen"></div>
+      <button class="mclose" id="mc" aria-label="Fechar">✕</button>
+      <div class="mhead-inner">
+        <div class="mbadge" id="mb"></div>
+        <div class="mtitle" id="mt"></div>
+        <div class="mdesc"  id="md"></div>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="msec">
+        <div class="msec-label">Informações Gerais</div>
+        <div class="info-row" id="mi"></div>
+      </div>
+      <div class="msec" id="mss">
+        <div class="msec-label">Especificações Físicas</div>
+        <div class="spec-row" id="msp"></div>
+      </div>
+      <div class="msec" id="mns">
+        <div class="msec-label">Composição Nutricional (%)</div>
+        <div class="nutri-row" id="mn"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 <strong>FertiGlobal</strong> — Todos os direitos reservados · Portal Técnico de Produtos</p>
+</footer>
+
+<script>
+const DATA = [
+  { name:"ALPAN",         g:1, desc:"Patente Fertiglobal. Molécula Magnésio Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.41, pH:8.5, N:1, Mg:14.5 },
+  { name:"ARRIVO PHÓS",   g:3, desc:"Polifosfato de Amônio", cat:"Simples", app:"Foliar/Solo", nat:"Fluido", D:1.27, pH:6, N:7, P2O5:24 },
+  { name:"ABSOLUTO",      g:2, desc:"Cobre, Amônio Quaternária Biguanida Polimérica, Ácido Salicílico", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.14, pH:1.1, Mg:1, S:1.12, Cu:1.35 },
+  { name:"CALCIUM EXTRA", g:3, desc:"Carbonato de Cálcio Micronizado em Suspensão + ácido fúlvico + extrato de algas marinhas", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.54, pH:8, N:1, Ca:22.5 },
+  { name:"CAUTHA",        g:1, desc:"Patente Fertiglobal. Molécula Cálcio Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.35, pH:9.8, N:5, Ca:11 },
+  { name:"CREO",          g:3, desc:"Patente da Fertiglobal", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.28, pH:6, P2O5:8, K2O:7, B:0.5 },
+  { name:"ELABORATO",     g:2, desc:"Enchimento de grãos e frutos", cat:"Misto", app:"Foliar", nat:"Sólido", D:1, P2O5:12.5, K2O:13, Mg:8, S:10, B:5 },
+  { name:"FERTILE",       g:3, desc:"Complexo de Micronutrientes Micronizados", cat:"Misto", app:"Foliar", nat:"Sólido", N:10, K2O:3, Mg:2, S:10, B:1.5, Mn:5.5, Cu:0.1, Mo:0.1, Zn:9 },
+  { name:"ESSENZA",       g:3, desc:"Complexo de Micronutrientes Micronizados", cat:"Misto", app:"Foliar/Fertirrigação", nat:"Sólido", K2O:10, Mg:2, S:12, B:1.5, Mn:14, Cu:0.5, Zn:3.5 },
+  { name:"FOLIAREL OK",   g:1, desc:"Octaborato de potássio — Patente Fertiglobal", cat:"Simples", app:"Foliar", nat:"Sólido", K2O:18, B:19 },
+  { name:"FOLIKEL Cu",    g:3, desc:"Quelato EDTA de Cobre", cat:"Simples", app:"Foliar/Fertirrigação", nat:"Sólido", Cu:14 },
+  { name:"FOLIKEL Mn",    g:3, desc:"Quelato EDTA de Manganês", cat:"Simples", app:"Foliar/Fertirrigação", nat:"Sólido", Mn:12 },
+  { name:"FOLIKEL Ni",    g:3, desc:"Quelato EDTA de Níquel", cat:"Simples", app:"Foliar/Fertirrigação", nat:"Sólido", Ni:14 },
+  { name:"FOLIKEL Zn",    g:3, desc:"Quelato EDTA de Zinco", cat:"Simples", app:"Foliar/Fertirrigação", nat:"Sólido", Zn:14.5 },
+  { name:"GALLE",         g:1, desc:"Condicionador Biológico de Solo", cat:"Organomineral", app:"Foliar", nat:"Fluido", D:1.14, pH:6, N:5, S:1.48, Mn:1.3, Zn:1.5, COT:6 },
+  { name:"INTEGRALE",     g:3, desc:"2,0% de aminoácidos livres", cat:"Organomineral Classe A", app:"Foliar", nat:"Fluido", D:1.14, pH:5.5, K2O:1, COT:10 },
+  { name:"LIMONE AL",     g:4, desc:"D-limoneno com Alicina emulsionado", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.02, pH:7, N:2 },
+  { name:"LITHO BOR",     g:2, desc:"Lithothamnium + Boro", cat:"Misto", app:"Solo", nat:"Fluido", D:1.63, pH:8, Ca:20, Mg:2, B:1.5 },
+  { name:"LITHO CA",      g:2, desc:"Lithothamnium", cat:"Simples em Suspensão", app:"Foliar/Solo", nat:"Fluido", D:1.7, pH:9, Ca:21, Mg:1.3 },
+  { name:"MANTUS",        g:1, desc:"Patente Fertiglobal. Molécula Cobre Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.4, pH:10.2, N:2.9, Cu:20 },
+  { name:"OMBRELLO",      g:2, desc:"Carbonato de Cálcio Micronizado em Suspensão — Proteção Solar", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.62, pH:10, N:1, Ca:25 },
+  { name:"ONDA",          g:3, desc:"Patente da Fertiglobal — Pós colheita hortaliças", cat:"Simples em Solução", app:"Foliar/Solo", nat:"Fluido", D:1.2, pH:12.35, K2O:7, Si:5.5 },
+  { name:"RUMIS",         g:1, desc:"Patente da Fertiglobal. Borato de Zinco + Ecklonia", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.3, pH:8.5, N:4.8, B:4.9, Zn:10 },
+  { name:"SEMIA",         g:1, desc:"Patente Fertiglobal. Molécula Zinco Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.36, pH:7.3, N:1, Zn:20 },
+  { name:"STRATO",        g:1, desc:"Co+Mo+Ni + 15% Extrato de algas marinhas", cat:"Misto", app:"Foliar/Semente", nat:"Fluido", D:1.19, pH:6.5, Ni:0.3, Co:0.3, Mo:3 },
+  { name:"SUOLO EXTRA",   g:2, desc:"NPK + Boro, Molibênio e Zinco + ácido fúlvico (18% COT)", cat:"Organomineral", app:"Foliar/Solo/Fertirrigação", nat:"Fluido", D:1.27, pH:3.3, N:3, P2O5:1, K2O:1, B:0.8, Mo:0.01, Zn:1.4, COT:18 },
+  { name:"SUOLO",         g:3, desc:"Nitrogênio + ácido fúlvico (10% COT)", cat:"Organomineral", app:"Foliar/Solo/Fertirrigação", nat:"Fluido", D:1.18, pH:6, N:10, K2O:1, COT:10 },
+  { name:"TAGES",         g:1, desc:"Patente Fertiglobal. Molécula Silício/Potássio Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.25, pH:8.5, N:3.5, K2O:4, Ca:4.3, Si:4 },
+  { name:"THESAN",        g:1, desc:"Patente Fertiglobal. Molécula Manganês Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.53, pH:8.8, N:1, Mn:20 },
+  { name:"TRIVENTO",      g:2, desc:"Redutor de pH, Espalhante Adesivo, Anti deriva, Anti espumante, Sequestrante de cátions", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.23, pH:1.5, N:5, P2O5:15 },
+  { name:"TRIVENTO D",    g:1, desc:"Anti deriva, Espalhante adesivo, Anti espumante, Sequestrante de cátions", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.04, pH:4.7, N:3 },
+  { name:"TURAN",         g:1, desc:"Patente Fertiglobal. Molécula Cobre/Manganês/Zinco Polifenólica", cat:"Misto", app:"Foliar/Solo", nat:"Fluido", D:1.45, pH:9, N:1, Mn:11, Cu:2.8, Zn:6 },
+  { name:"VELOCE",        g:1, desc:"NPK + Aminoácidos", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.19, pH:1, N:3, P2O5:6, K2O:1 },
+  { name:"VOLARE",        g:3, desc:"D-Limoneno", cat:"Misto", app:"Foliar", nat:"Fluido", D:1.01, pH:7, N:1, B:0.1 },
+];
+
+const NK = ['N','P2O5','K2O','Ca','Mg','S','B','Mn','Cu','Zn','Fe','Si','Mo','Co','Ni','COT'];
+const NL = { N:'N', P2O5:'P₂O₅', K2O:'K₂O', Ca:'Ca', Mg:'Mg', S:'S', Ni:'Ni', Si:'Si', B:'B', Mn:'Mn', Cu:'Cu', Co:'Co', Fe:'Fe', Mo:'Mo', Zn:'Zn', COT:'COT' };
+const GL = { 1:'Especialidade', 2:'Premium', 3:'Catálogo', 4:'Sob Demanda' };
+const MH = { 1:'linear-gradient(150deg,#4c1572,#8b44c8)', 2:'linear-gradient(150deg,#6b3000,#c87020)', 3:'linear-gradient(150deg,#07304e,#1a7eb0)', 4:'linear-gradient(150deg,#5a0e0e,#c04040)' };
+
+function nutri(p) { return NK.filter(k=>p[k]!==undefined); }
+
+// Counters
+const c = DATA.reduce((a,p)=>{ a[p.g]=(a[p.g]||0)+1; return a; },{});
+document.getElementById('hs-total').textContent = DATA.length;
+document.getElementById('hs-esp').textContent   = c[1]||0;
+document.getElementById('hs-pre').textContent  = c[2]||0;
+document.getElementById('hs-cat').textContent   = c[3]||0;
+
+let af='all', sq='', lv=false;
+
+function render() {
+  const grid = document.getElementById('pg');
+  const em   = document.getElementById('em');
+  const rc   = document.getElementById('rc');
+  grid.innerHTML = '';
+  const q = sq.toLowerCase();
+  const items = DATA.filter(p=>{
+    if (af!=='all' && String(p.g)!==af) return false;
+    if (!q) return true;
+    return p.name.toLowerCase().includes(q)
+      || p.desc.toLowerCase().includes(q)
+      || p.app.toLowerCase().includes(q)
+      || p.cat.toLowerCase().includes(q)
+      || nutri(p).join(' ').toLowerCase().includes(q);
+  });
+
+  rc.innerHTML = items.length===DATA.length
+    ? `Exibindo <strong>${DATA.length} produtos</strong>`
+    : `<strong>${items.length}</strong> de ${DATA.length} produtos`;
+
+  em.style.display = items.length ? 'none' : 'block';
+  grid.className = 'pgrid' + (lv ? ' list' : '');
+
+  items.forEach((p,i)=>{
+    const ns = nutri(p);
+    const nt = ns.slice(0,5).map(k=>`<span class="ntag">${NL[k]}<em>${p[k]}%</em></span>`).join('');
+    const df = p.D!==undefined ? `<div class="cfi"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>D ${p.D}</div>` : '';
+    const pf = p.pH!==undefined ? `<div class="cfi"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>pH ${p.pH}</div>` : '';
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.g = p.g;
+    card.style.animationDelay = `${i*.04}s`;
+
+    if (lv) {
+      card.innerHTML = `
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-main">
+            <div class="card-top">
+              <div class="card-name">${p.name}</div>
+              <span class="gbadge">${GL[p.g]}</span>
+            </div>
+            <div class="card-desc" style="-webkit-line-clamp:1">${p.desc}</div>
+            <div class="card-tags">
+              <span class="ctag ctag-app">📍 ${p.app}</span>
+              <span class="ctag ctag-nat">💧 ${p.nat}</span>
+              <span class="ctag ctag-cat">${p.cat}</span>
+            </div>
+          </div>
+          <div class="card-side">
+            <div class="card-nutri">${nt || '<span style="font-size:12px;color:var(--fg-gray)">—</span>'}</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          ${df}${pf}
+          <div class="ncount">${ns.length} nutrientes</div>
+        </div>`;
+    } else {
+      card.innerHTML = `
+        <div class="card-accent"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <div class="card-name">${p.name}</div>
+            <span class="gbadge">${GL[p.g]}</span>
+          </div>
+          <div class="card-desc">${p.desc}</div>
+          <div class="card-tags">
+            <span class="ctag ctag-app">📍 ${p.app}</span>
+            <span class="ctag ctag-nat">💧 ${p.nat}</span>
+            <span class="ctag ctag-cat">${p.cat}</span>
+          </div>
+          <div class="card-nutri">${nt}</div>
+        </div>
+        <div class="card-footer">
+          ${df}${pf}
+          <div class="ncount">${ns.length} nutrientes →</div>
+        </div>`;
+    }
+
+    card.addEventListener('click', ()=>openModal(p));
+    grid.appendChild(card);
+  });
+}
+
+function openModal(p) {
+  const ns = nutri(p);
+  document.getElementById('mh').style.background = MH[p.g];
+  document.getElementById('mb').textContent = GL[p.g] + ' · ' + p.cat;
+  document.getElementById('mt').textContent = p.name;
+  document.getElementById('md').textContent = p.desc;
+  document.getElementById('mi').innerHTML = [
+    {l:'Aplicação', v:p.app}, {l:'Nat. Física', v:p.nat}, {l:'Categoria', v:p.cat}
+  ].map(x=>`<div class="ipill"><div class="ipill-lbl">${x.l}</div><div class="ipill-val">${x.v}</div></div>`).join('');
+
+  const sp=[];
+  if (p.D!==undefined)  sp.push({l:'Densidade', v:p.D, u:'g/cm³'});
+  if (p.pH!==undefined) sp.push({l:'pH', v:p.pH, u:''});
+  const mss = document.getElementById('mss');
+  mss.style.display = sp.length ? '' : 'none';
+  document.getElementById('msp').innerHTML = sp.map(s=>
+    `<div class="scard"><div class="scard-lbl">${s.l}</div><div class="scard-val">${s.v}</div><div class="scard-unit">${s.u}</div></div>`
+  ).join('');
+
+  const mns = document.getElementById('mns');
+  mns.style.display = ns.length ? '' : 'none';
+  document.getElementById('mn').innerHTML = ns.map(k=>
+    `<div class="ncard"><div class="ncard-name">${NL[k]}</div><div class="ncard-val">${p[k]}</div><div class="ncard-unit">%</div></div>`
+  ).join('');
+
+  document.getElementById('ov').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal() {
+  document.getElementById('ov').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+document.getElementById('mc').onclick = closeModal;
+document.getElementById('ov').onclick = e=>{ if(e.target.id==='ov') closeModal(); };
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+document.getElementById('filters').querySelectorAll('.fbtn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); af=b.dataset.f; render();
+  });
+});
+
+document.getElementById('si').addEventListener('input', e=>{ sq=e.target.value; render(); });
+
+document.getElementById('vg').onclick = ()=>{ lv=false; document.getElementById('vg').classList.add('on'); document.getElementById('vl').classList.remove('on'); render(); };
+document.getElementById('vl').onclick = ()=>{ lv=true;  document.getElementById('vl').classList.add('on'); document.getElementById('vg').classList.remove('on'); render(); };
+
+render();
+</script>
+</body>
+</html>
